@@ -8,8 +8,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script src="js/theme.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.orange.min.css"
-    integrity="sha384-Lm2BRg+RVlMvrTWma56pxmcU1F+JLC10iu1gmc37k8aBIhcsVT4htOZ7eubKpUV7" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@leoherzog/femto@3.0.0-alpha.1/dist/femto.min.css"
+    integrity="sha384-q4M4Exo2MTNJ35cHvwDcVzHMbKhB6nPOVEpoT6JnVChvKwIQf1CG4ZA7RCSlLop8" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@leoherzog/femto@3.0.0-alpha.1/css/themes/orange.css"
+    integrity="sha384-Ru583dkE8/0Jba/cdKFz5PJTyMnfCX7SSMoks8ytXWq+ckuuN3wKz6C1g8OcN1MT" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/acme@5.3.0/index.css"
     integrity="sha384-U2Cwo4qBTs74k28Xy82giXTL4Hl4gcASesb5uRlclWjZdE051iTEwHlW05jSvPJi" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/permanent-marker@5.3.0/index.css"
@@ -18,12 +20,12 @@
     /* Acme and Permanent Marker have a single 400 weight, so text set in them drops Pico's bold rather than get a
        synthesized one. */
     :root {
-      --font-display: Acme, var(--pico-font-family-sans-serif);
+      --font-display: Acme, var(--femto-font-family-sans-serif);
       --font-marker: 'Permanent Marker', 'Segoe Print', 'Bradley Hand', casual, cursive;
     }
     h1, h2, h3, h4, h5, h6 {
-      --pico-font-family: var(--font-display);
-      --pico-font-weight: 400;
+      --femto-font-family: var(--font-display);
+      --femto-font-weight: 400;
     }
     caption, summary { font-family: var(--font-display); }
     /* The gradient fills only the wordmark's text, so the icon keeps the solid primary color. */
@@ -31,8 +33,8 @@
       font-family: var(--font-marker);
       font-weight: 400;
       font-size: 1.5rem;
-      color: var(--pico-primary);
-      background: linear-gradient(90deg, var(--pico-primary), var(--pico-primary-hover));
+      color: var(--femto-primary);
+      background: linear-gradient(90deg, var(--femto-primary), var(--femto-primary-hover));
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -54,8 +56,8 @@
     /* Deck rows hold inputs, so they use Pico's compact spacing and scroll sideways on narrow screens. */
     #deck { overflow-x: auto; }
     #deck-table, #sources {
-      --pico-form-element-spacing-vertical: 0.25rem;
-      --pico-form-element-spacing-horizontal: 0.5rem;
+      --femto-form-element-spacing-vertical: 0.25rem;
+      --femto-form-element-spacing-horizontal: 0.5rem;
     }
     #deck-table :is(input, select), #sources :is(input, select) { margin-bottom: 0; }
     #deck-table th { white-space: nowrap; }
@@ -69,16 +71,16 @@
     #hand > label {
       margin: 0;
       padding: 0.5rem 0.75rem;
-      border: var(--pico-border-width) solid var(--pico-muted-border-color);
-      border-radius: var(--pico-border-radius);
+      border: var(--femto-border-width) solid var(--femto-muted-border-color);
+      border-radius: var(--femto-border-radius);
       cursor: grab;
     }
-    #hand > label:has(:checked) { border-color: var(--pico-primary-border); }
+    #hand > label:has(:checked) { border-color: var(--femto-primary-border); }
     /* The radio takes its own column so a description lines up under the label rather than under the radio. */
     #hand > label { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.5em; }
     #hand > label > input { margin: 0; }
     /* Pico pulls a small that follows an input up under it as helper text. */
-    #hand > label > small { grid-column: 2; margin: 0; color: var(--pico-muted-color); }
+    #hand > label > small { grid-column: 2; margin: 0; color: var(--femto-muted-color); }
 
     /* offsetLeft of the strip's children is measured from the strip, which scrolls to keep them in view. */
     #strip {
@@ -98,16 +100,16 @@
       margin: 0;
       padding: 0.75rem;
       box-shadow: none;
-      border: var(--pico-border-width) solid var(--pico-muted-border-color);
+      border: var(--femto-border-width) solid var(--femto-muted-border-color);
     }
     #strip > article > strong { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; }
-    #strip > article[data-latest] { outline: 0.2rem solid var(--pico-primary-border); }
+    #strip > article[data-latest] { outline: 0.2rem solid var(--femto-primary-border); }
     #strip > button { flex: 0 0 auto; align-self: center; margin: 0; }
     /* The pending gap shows the chosen card's label at a card's width. */
     #strip > button[aria-pressed=true] { flex-basis: 10rem; align-self: stretch; }
-    #strip > button[data-over] { outline: 0.2rem dashed var(--pico-primary-border); outline-offset: 0.2rem; }
+    #strip > button[data-over] { outline: 0.2rem dashed var(--femto-primary-border); outline-offset: 0.2rem; }
 
-    body > footer { color: var(--pico-muted-color); }
+    body > footer { color: var(--femto-muted-color); }
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7/js/all.min.js"
     data-mutate-approach="sync"></script>
