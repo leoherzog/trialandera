@@ -157,7 +157,7 @@ The host console is the only writer. The scoreboard re-renders on `storage` even
 | `_headers` | Content Security Policy for Cloudflare Pages |
 | `tests/` | Node and browser test suites |
 
-All four pages load Pico CSS 2.1.1's orange theme and Fontsource's Acme and Permanent Marker 5.3.0 from jsDelivr with Subresource Integrity hashes, so a version change means updating `integrity` in each. Acme sets headings and years, and Permanent Marker the wordmark. The scoreboard also loads Pico's `pico.colors.min.css` from the floating `@2` tag with no integrity hash, for its amber, jade and red marks. All four load Font Awesome Free 7 from jsDelivr's floating `@7` tag.
+All four pages load femto 3.0.0-alpha.1, `dist/femto.min.css` followed by its orange theme `css/themes/orange.css`, and Fontsource's Acme and Permanent Marker 5.3.0 from jsDelivr with Subresource Integrity hashes, so a version change means updating `integrity` in each. Acme sets headings and years, and Permanent Marker the wordmark. The scoreboard also loads femto's `dist/femto.colors.min.css` at the same version with no integrity hash, for its amber, jade and red marks. All four load Font Awesome Free 7 from jsDelivr's floating `@7` tag.
 
 ## Testing
 
@@ -175,7 +175,7 @@ uv run tests/run.py host scoreboard  # only these suites
 uv run tests/run.py --live           # also build decks from live Wikipedia
 ```
 
-`--shots` saves screenshots to `tests/artifacts/`, which git ignores. The offline suites still need internet for Pico CSS, the fonts and Font Awesome. The runner uses Playwright's Chromium, installed with `uvx playwright install chromium`, and on Linux falls back to the newest one already under `~/.cache/ms-playwright`.
+`--shots` saves screenshots to `tests/artifacts/`, which git ignores. The offline suites still need internet for femto, the fonts and Font Awesome. The runner uses Playwright's Chromium, installed with `uvx playwright install chromium`, and on Linux falls back to the newest one already under `~/.cache/ms-playwright`.
 
 ## License
 
