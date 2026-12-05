@@ -157,7 +157,7 @@ The host console is the only writer. The scoreboard re-renders on `storage` even
 | `_headers` | Content Security Policy for Cloudflare Pages |
 | `tests/` | Node and browser test suites |
 
-All four pages load femto 3.0.0-beta.1, `dist/femto.min.css` followed by its orange theme `css/themes/orange.css`, and Fontsource's Acme and Permanent Marker 5.3.0 from jsDelivr with Subresource Integrity hashes, so a version change means updating `integrity` in each. Acme sets headings and years, and Permanent Marker the wordmark. The scoreboard also loads femto's `dist/femto.colors.min.css` at the same version with no integrity hash, for its amber, jade and red marks. All four load Font Awesome Free 7 from jsDelivr's floating `@7` tag.
+All four pages load femto 3.0.0-beta.2, `dist/femto.min.css` followed by its orange theme `css/themes/orange.css`, and Fontsource's Acme and Permanent Marker 5.3.0 from jsDelivr with Subresource Integrity hashes, so a version change means updating `integrity` in each. Acme sets headings and years, and Permanent Marker the wordmark. The scoreboard also loads femto's `dist/femto.colors.min.css` at the same version with no integrity hash, for its amber, jade and red marks. All four load Font Awesome Free 7 from jsDelivr's floating `@7` tag.
 
 ## Testing
 
