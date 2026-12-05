@@ -175,7 +175,7 @@ uv run tests/run.py host scoreboard  # only these suites
 uv run tests/run.py --live           # also build decks from live Wikipedia
 ```
 
-`--shots` saves screenshots to `tests/artifacts/`, which git ignores. The offline suites still need internet for femto, the fonts and Font Awesome. The runner uses Playwright's Chromium, installed with `uvx playwright install chromium`, and on Linux falls back to the newest one already under `~/.cache/ms-playwright`.
+`--shots` saves screenshots to `tests/artifacts/`, which git ignores. The offline suites still need internet for femto, the fonts and Font Awesome. The runner pins Playwright 1.64.1 in its script header and uses that version's Chromium, installed with `uvx playwright@1.64.1 install chromium`, so bump both together. If that Chromium is missing, the runner falls back to the newest one already in Playwright's cache: `PLAYWRIGHT_BROWSERS_PATH` if set, else `~/Library/Caches/ms-playwright` on macOS or `~/.cache/ms-playwright` on Linux.
 
 ## License
 

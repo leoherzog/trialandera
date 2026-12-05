@@ -1,7 +1,8 @@
 """Shared helpers for the browser suites: Chromium launch, error watching, checks, game-state readers, the
 scoreboard's rendered state, and a mock Wikipedia. Each suite is a script that takes the base URL of a server for
 the repo root as its first argument; run.py starts that server and runs them."""
-import glob, json, os, re, sys, urllib.parse
+import json, os, re, sys, urllib.parse
+from importlib.metadata import version
 from pathlib import Path
 
 from playwright.sync_api import Error
@@ -60,18 +61,39 @@ def sections(tests):
             print('FAIL', name + ':', repr(err)[:500], flush=True)
 
 
+def browser_cache():
+    """The folder Playwright installs browsers in, chosen the way Playwright chooses it on macOS and Linux."""
+    path = os.environ.get('PLAYWRIGHT_BROWSERS_PATH')
+    if path and path != '0':
+        return Path(path)
+    if sys.platform == 'darwin':
+        return Path.home() / 'Library' / 'Caches' / 'ms-playwright'
+    return Path(os.environ.get('XDG_CACHE_HOME') or Path.home() / '.cache') / 'ms-playwright'
+
+
+# The executable inside a chromium-<revision> folder: chrome-linux64/chrome on Linux, and on macOS the app bundle's
+# binary, Google Chrome for Testing or, in older builds, Chromium.
+CHROMIUM = ('chrome-linux*/chrome', 'chrome-mac*/*.app/Contents/MacOS/*')
+
+
 def launch(pw, **kw):
-    """Playwright's own Chromium, or else the newest Chromium in the Playwright cache."""
+    """Playwright's own Chromium, or else the newest Chromium already in the Playwright cache."""
     try:
         return pw.chromium.launch(**kw)
     except Error as err:
         if "Executable doesn't exist" not in str(err):
             raise
-    found = glob.glob(os.path.expanduser('~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome'))
+    cache = browser_cache()
+    found = {}
+    for pattern in CHROMIUM:
+        for exe in cache.glob('chromium-*/' + pattern):
+            rev = re.fullmatch(r'chromium-(\d+)', exe.relative_to(cache).parts[0])
+            if rev:
+                found[int(rev.group(1))] = exe
     if not found:
-        raise RuntimeError('No Chromium found. Run: uv run --with playwright playwright install chromium')
-    newest = max(found, key=lambda p: int(re.search(r'chromium-(\d+)', p).group(1)))
-    return pw.chromium.launch(executable_path=newest, **kw)
+        raise RuntimeError('No Chromium found in %s. Run: uvx playwright@%s install chromium'
+                           % (cache, version('playwright')))
+    return pw.chromium.launch(executable_path=found[max(found)], **kw)
 
 
 def new_context(browser, **kw):

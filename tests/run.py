@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["playwright>=1.64.0"]
+# dependencies = ["playwright==1.64.1"]
 # ///
 """Runs the browser suites in headless Chromium against the repo served on a free local port with the
 Content-Security-Policy from _headers, and prints a PASS or FAIL line for each.
