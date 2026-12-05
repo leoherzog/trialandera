@@ -83,7 +83,7 @@ def t_handsize(page, mock):
     build(page, mock, 'Alpha', hold=True)
     hs = page.locator('#hand-size')
     hs.click()
-    page.keyboard.press('Control+a')
+    page.keyboard.press('ControlOrMeta+a')
     page.keyboard.type('6')
     land(page, mock)
     check(hs.input_value() == '6', 'typed hand size survives a landing build: ' + hs.input_value())
@@ -106,7 +106,7 @@ def t_edit(page, mock):
         build(page, mock, 'Src ' + field, hold=True)
         inp = page.locator('#deck-table tr[data-id="1"] [data-field=%s]' % field)
         inp.click()
-        page.keyboard.press('Control+a')
+        page.keyboard.press('ControlOrMeta+a')
         page.keyboard.type(value)
         land(page, mock)
         c1 = cards(page)[1]
