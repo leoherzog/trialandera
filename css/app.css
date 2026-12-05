@@ -1,4 +1,4 @@
-/* Scoreboard only: Pico variables scale every rem with a 16:9 stage that fits the window. */
+/* Scoreboard only: femto variables scale every rem with a 16:9 stage that fits the window. */
 
 :root {
   --stage: min(1vw, 16vh / 9); /* 1% of the stage width */
@@ -10,7 +10,7 @@
   --font-marker: 'Permanent Marker', 'Segoe Print', 'Bradley Hand', casual, cursive;
 }
 
-/* Acme and Permanent Marker have a single 400 weight, so text set in them drops Pico's bold rather than get a
+/* Acme and Permanent Marker have a single 400 weight, so text set in them drops femto's bold rather than get a
    synthesized one. */
 h1,
 h2 {
@@ -72,7 +72,7 @@ h1 {
   font-size: 1.5rem;
 }
 
-/* Cards: the label wraps and clamps, the year sits in Pico's footer band, and text follows the card width. */
+/* Cards: the label wraps and clamps, the year sits in femto's footer band, and text follows the card width. */
 #sb-timeline > article,
 #sb-hand > article {
   --femto-block-spacing-horizontal: 0.6rem;

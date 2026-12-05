@@ -21,7 +21,7 @@ The site lives at https://trialandera.spitball.show/. Link previews and search n
 
 Cloudflare Pages serves `404.html` with a 404 status at any unknown path. Without it, Pages would answer every path with the splash page and a 200. The page can appear at any depth, so its local URLs start with `/`, and `tests/seo.test.mjs` checks that.
 
-Only Cloudflare Pages applies the Content Security Policy in `_headers`, so a violation shows up only once deployed. The policy blocks inline scripts and `eval`, and its `connect-src` allows only `https://en.wikipedia.org` and `https://www.wikidata.org`, so any new origin must be added to it. Inline styles stay allowed for the `<style>` blocks in the splash, host and 404 pages, the `<style>` Font Awesome injects, and Wikipedia's HTML, which the parsed copy checks against the page's policy. `font-src` allows jsDelivr for the Acme and Permanent Marker files, and `data:` images stay allowed for Pico's form icons.
+Only Cloudflare Pages applies the Content Security Policy in `_headers`, so a violation shows up only once deployed. The policy blocks inline scripts and `eval`, and its `connect-src` allows only `https://en.wikipedia.org` and `https://www.wikidata.org`, so any new origin must be added to it. Inline styles stay allowed for the `<style>` blocks in the splash, host and 404 pages, the `<style>` Font Awesome injects, and Wikipedia's HTML, which the parsed copy checks against the page's policy. `font-src` allows jsDelivr for the Acme and Permanent Marker files, and `data:` images stay allowed for femto's form icons.
 
 ## How a game runs
 
@@ -149,8 +149,8 @@ The host console is the only writer. The scoreboard re-renders on `storage` even
 | `js/game.js` | Rules of play, with no DOM or storage |
 | `js/dom.js` | Helpers shared by both pages |
 | `css/app.css` | Scoreboard styles; the other pages keep their few rules inline |
-| `favicon.svg` | Font Awesome's `timeline` in Pico's orange as literal hex, because an SVG image cannot read CSS variables |
-| `apple-touch-icon.png` | The same icon on Pico's dark background, 180 pixels square, for home screens |
+| `favicon.svg` | Font Awesome's `timeline` in femto's orange as literal hex, because an SVG image cannot read CSS variables |
+| `apple-touch-icon.png` | The same icon on femto's dark background, 180 pixels square, for home screens |
 | `og.png` | Link preview image at 1200 × 630, the size `og:image:width` and `og:image:height` state |
 | `404.html` | Not-found page Cloudflare Pages serves for unknown paths |
 | `robots.txt`, `sitemap.xml` | Crawler rules and the one page to index; the host console, scoreboard and 404 page opt out with `noindex` |

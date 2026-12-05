@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/permanent-marker@5.3.0/index.css"
     integrity="sha384-CMsh6IR48JKQQPH0gJJDTlh/8atPvP99yKNCRbdaYanh1YOamHlq4z3zfA6Ady11" crossorigin="anonymous">
   <style>
-    /* Acme and Permanent Marker have a single 400 weight, so text set in them drops Pico's bold rather than get a
+    /* Acme and Permanent Marker have a single 400 weight, so text set in them drops femto's bold rather than get a
        synthesized one. */
     :root {
       --font-display: Acme, var(--femto-font-family-sans-serif);
@@ -41,7 +41,7 @@
     }
     #brand { text-decoration: none; }
 
-    /* Pico shrinks grouped buttons to their narrowest width, and browsers may break a line right after an icon. */
+    /* femto shrinks grouped buttons to their narrowest width, and browsers may break a line right after an icon. */
     [role=group] > button, [role=search] > button, nav button { white-space: nowrap; }
     /* On narrow screens the header buttons wrap below the title, still right-aligned. */
     nav { flex-wrap: wrap; }
@@ -53,7 +53,7 @@
     :root:not([data-theme=light]) #theme .fa-sun,
     :root:not([data-theme=dark]) #theme .fa-moon { display: none; }
 
-    /* Deck rows hold inputs, so they use Pico's compact spacing and scroll sideways on narrow screens. */
+    /* Deck rows hold inputs, so they use femto's compact spacing and scroll sideways on narrow screens. */
     #deck { overflow-x: auto; }
     #deck-table, #sources {
       --femto-form-element-spacing-vertical: 0.25rem;
@@ -79,7 +79,7 @@
     /* The radio takes its own column so a description lines up under the label rather than under the radio. */
     #hand > label { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 0.5em; }
     #hand > label > input { margin: 0; }
-    /* Pico pulls a small that follows an input up under it as helper text. */
+    /* femto pulls a small that follows an input up under it as helper text. */
     #hand > label > small { grid-column: 2; margin: 0; color: var(--femto-muted-color); }
 
     /* offsetLeft of the strip's children is measured from the strip, which scrolls to keep them in view. */
